@@ -7,17 +7,13 @@ use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
-    /**
-     * Tampilkan form login
-     */
+    /*form login*/
     public function showLoginForm()
     {
         return view('auth.login');
     }
 
-    /**
-     * Proses autentikasi user
-     */
+    /* Proses autentikasi user*/
     public function login(Request $request)
     {
         // Validasi input
@@ -34,7 +30,7 @@ class AuthController extends Controller
 
             // Beri notifikasi berdasarkan role
             $roleLabel = Auth::user()->role === 'admin' ? 'Administrator' : 'User Biasa';
-            return redirect()->intended(route('rentals.index'))
+            return redirect()->intended(route('venues.index'))
                 ->with('success', "Selamat datang, " . Auth::user()->name . "! Anda login sebagai {$roleLabel}.");
         }
 
@@ -44,9 +40,7 @@ class AuthController extends Controller
         ])->onlyInput('email');
     }
 
-    /**
-     * Proses logout
-     */
+    /*Proses logout*/
     public function logout(Request $request)
     {
         Auth::logout();
