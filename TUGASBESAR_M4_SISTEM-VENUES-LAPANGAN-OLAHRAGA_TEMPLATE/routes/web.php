@@ -18,12 +18,12 @@ Route::middleware('guest')->group(function () {
     Route::post('/users', [UserController::class, 'store'])->name('users.store');
 });
 
-// 2. ROUTE WAJIB LOGIN (Middleware 'auth')
+// 2. ROUTE WAJIB LOGIN
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
     Route::get('/', function () {
-        return redirect()->route('rentals.index');
+        return redirect()->route('venues.index');
     });
 
     // Dapat diakses User Biasa & Admin (Lihat tabel & cari/filter)
@@ -40,9 +40,13 @@ Route::middleware('auth')->group(function () {
         Route::resource('coaches', CoachController::class)->except(['index', 'show']);
     });
 
-    // Detail per ID
     Route::get('/venues/{venue}', [VenueController::class, 'show'])->name('venues.show');
     Route::get('/rentals/{rental}', [RentalItemController::class, 'show'])->name('rentals.show');
     Route::get('/members/{member}', [MemberController::class, 'show'])->name('members.show');
     Route::get('/coaches/{coach}', [CoachController::class, 'show'])->name('coaches.show');
+});
+
+// 3. ENDPOINT API 
+Route::get('/api/venues', function () {
+    return \App\Models\Venue::all();
 });
