@@ -50,3 +50,15 @@ Route::middleware('auth')->group(function () {
 Route::get('/api/venues', function () {
     return \App\Models\Venue::all();
 });
+
+Route::get('/api/members', function () {
+    return \App\Models\Member::all();
+});
+
+Route::get('/api/rentals', function () {
+    return \App\Models\RentalItem::all();
+});
+
+Route::get('/api/coaches', function () {
+    return \App\Models\Coach::all();
+});
